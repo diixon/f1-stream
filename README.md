@@ -184,7 +184,8 @@ Nine ADRs in `docs/adr/`, each with the alternatives that lost:
 ## Tests
 
 ```bash
-python3 -m pytest -q      # 39 tests, under two seconds
+python3 -m pytest -q      # 39 unit tests in under two seconds, 2 integration tests skipped
+KAFKA_BOOTSTRAP=localhost:9092 F1STREAM_PG_DSN=... python3 -m pytest -m integration -q
 ```
 
 | File | What it proves |
@@ -198,10 +199,10 @@ python3 -m pytest -q      # 39 tests, under two seconds
 | `test_broker.py` | per-key order and partition stability, replay duplicates, rewind after an uncommitted read |
 | `test_pipeline.py` | 700 real recorded events through broker, processor and Postgres: counts reconcile, a second run changes nothing |
 | `test_config.py`, `test_openf1.py` | unknown keys rejected, missing DSN named, 503 retried, 404 fatal, open breaker does not touch the network |
+| `test_kafka_integration.py` | against a real broker: per-key order over 50 messages, and 200 recorded events end to end where a second run adds no rows. Skipped unless `KAFKA_BOOTSTRAP` and `F1STREAM_PG_DSN` are set |
 
-Not covered: the Kafka adapter has no automated test (it was exercised by hand,
-see `docs/run-evidence.md`), live mode has none, and there is no chaos test for
-a broker dying mid-batch.
+Not covered: live mode has no test, and there is no chaos test for a broker
+dying mid-batch.
 
 ## Limitations
 

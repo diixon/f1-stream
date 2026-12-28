@@ -40,3 +40,13 @@ The first version used the maximum event time seen anywhere. On the same Kafka
 run it marked 23,378 of 27,945 events as late, because the first partition to
 be read dragged the watermark to the end of the session. ADR 0009 records the
 measurement and the fix.
+
+## Integration tests against the broker
+
+`tests/test_kafka_integration.py` runs against the broker above: 50 messages on
+one key arrive in order, and 200 recorded events go through producer, processor
+and Postgres, then a second run adds no rows. Both passed:
+
+```
+2 passed in 17.4s
+```
