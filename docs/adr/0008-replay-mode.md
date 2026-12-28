@@ -7,7 +7,7 @@ Tuesday must still be able to run it and see real numbers.
 
 ## Decision
 
-`scripts/record_session.py`-style recording (exposed as `f1stream record`)
+Recording is a first-class command (`f1stream record --session-key N`)
 stores the raw payloads of one session as gzipped JSONL plus a manifest with
 row counts and the exact source URLs. `f1stream run --mode replay` publishes
 them through the same producer, at a configurable speed multiplier, on a
