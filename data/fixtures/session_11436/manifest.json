@@ -1,0 +1,35 @@
+{
+  "session_key": 11436,
+  "session_name": "Race",
+  "circuit": "Yas Marina Circuit",
+  "date_start": "2026-12-06T13:00:00+00:00",
+  "recorded_at": "2026-12-28T05:20:02.209859+00:00",
+  "total_rows": 27971,
+  "sources": {
+    "drivers": {
+      "file": "drivers.jsonl.gz",
+      "rows": 22,
+      "url": "https://api.openf1.org/v1/drivers?session_key=11436"
+    },
+    "laps": {
+      "file": "laps.jsonl.gz",
+      "rows": 1157,
+      "url": "https://api.openf1.org/v1/laps?session_key=11436"
+    },
+    "position": {
+      "file": "position.jsonl.gz",
+      "rows": 605,
+      "url": "https://api.openf1.org/v1/position?session_key=11436"
+    },
+    "intervals": {
+      "file": "intervals.jsonl.gz",
+      "rows": 26151,
+      "url": "https://api.openf1.org/v1/intervals?session_key=11436"
+    },
+    "pit": {
+      "file": "pit.jsonl.gz",
+      "rows": 36,
+      "url": "https://api.openf1.org/v1/pit?session_key=11436"
+    }
+  }
+}
