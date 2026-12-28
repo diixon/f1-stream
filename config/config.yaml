@@ -1,0 +1,53 @@
+# Every operational knob lives here. Code reads these values; none are literals
+# in the source. Secrets never live here: the Postgres DSN is read from the
+# environment variable named in sink.dsn_env.
+
+source:
+  base_url: "https://api.openf1.org/v1"
+  endpoints:
+    sessions: "sessions"
+    drivers: "drivers"
+    laps: "laps"
+    position: "position"
+    intervals: "intervals"
+    pit: "pit"
+  request_timeout_s: 15.0
+  poll_interval_s: 30.0
+  max_attempts: 4
+  backoff_base_s: 0.4
+  backoff_cap_s: 8.0
+  breaker:
+    failure_threshold: 5
+    reset_timeout_s: 30.0
+    half_open_max_calls: 1
+
+replay:
+  speed_factor: 400.0
+  manifest: "data/fixtures/session_11436/manifest.json"
+
+stream:
+  window_size_s: 300
+  allowed_lateness_s: 90
+  partition_idle_timeout_s: 60
+
+broker:
+  backend: "kafka"
+  bootstrap_servers: "localhost:9092"
+  partitions: 6
+  consumer_group: "f1-window-aggregates"
+  produce_timeout_s: 10.0
+  topics:
+    raw: "f1.raw"
+    late: "f1.late-events"
+    dead_letter: "f1.dead-letter"
+
+sink:
+  dsn_env: "F1STREAM_PG_DSN"
+  batch_size: 200
+  statement_timeout_ms: 5000
+
+aggregates:
+  enabled: ["lap_pace", "position_change", "pit_stop", "gap_trend"]
+
+metrics:
+  output_path: "artifacts/metrics.json"
