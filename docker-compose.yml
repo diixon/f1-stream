@@ -1,0 +1,48 @@
+# Not exercised in this build: the machine had no Docker daemon. The Kafka path
+# in the README is the one that actually ran. This file is here so the project
+# can be brought up on a machine that has Docker.
+services:
+  redpanda:
+    image: redpandadata/redpanda:v24.2.7
+    command:
+      - redpanda
+      - start
+      - --smp=1
+      - --overprovisioned
+      - --node-id=0
+      - --kafka-addr=PLAINTEXT://0.0.0.0:9092
+      - --advertise-kafka-addr=PLAINTEXT://redpanda:9092
+    ports:
+      - "9092:9092"
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      interval: 5s
+      retries: 20
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: f1stream
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d f1stream"]
+      interval: 5s
+      retries: 20
+
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      redpanda:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      F1STREAM_PG_DSN: postgresql://postgres:postgres@postgres:5432/f1stream
+      F1STREAM_BROKER_BACKEND: kafka
+      F1STREAM_CONFIG: config/config.docker.yaml
+    command: ["python3", "-m", "f1stream.cli", "run", "--mode", "replay", "--speed", "400"]
