@@ -197,8 +197,7 @@ KAFKA_BOOTSTRAP=localhost:9092 F1STREAM_PG_DSN=... python3 -m pytest -m integrat
 | `test_aggregates.py` | pit-out exclusion, rolling three, net position change, pit gap across windows, lapped samples separated from seconds |
 | `test_resilience.py` | jittered retry bounded by the cap, breaker opens, half-opens, reopens on a failed probe |
 | `test_broker.py` | per-key order and partition stability, replay duplicates, rewind after an uncommitted read |
-| `test_pipeline.py` | 700 real recorded events through broker, processor and Postgres: counts reconcile, a second run changes nothing |
-| `test_config.py`, `test_openf1.py` | unknown keys rejected, missing DSN named, 503 retried, 404 fatal, open breaker does not touch the network |
+| `test_config.py` | unknown keys rejected, a missing required key is named, a missing DSN env var says what to do, and the checked-in config carries no secret |
 | `test_kafka_integration.py` | against a real broker: per-key order over 50 messages, and 200 recorded events end to end where a second run adds no rows. Skipped unless `KAFKA_BOOTSTRAP` and `F1STREAM_PG_DSN` are set |
 
 Not covered: live mode has no test, and there is no chaos test for a broker
