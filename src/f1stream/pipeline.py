@@ -15,7 +15,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .broker.base import Consumer, Producer
 from .broker.inprocess import InProcessBroker
 from .clock import RealClock
 from .config import Config, dsn_from_env

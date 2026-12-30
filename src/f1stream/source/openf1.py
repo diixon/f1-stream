@@ -18,7 +18,7 @@ from typing import Any, Iterator, Mapping
 from ..clock import Clock
 from ..config import SourceConfig
 from ..metrics import MetricsRegistry
-from ..resilience import CircuitBreaker, CircuitOpenError, FatalError, RetryPolicy, RetryableError
+from ..resilience import CircuitBreaker, FatalError, RetryPolicy, RetryableError
 
 USER_AGENT = "f1stream/0.1 (portfolio pipeline)"
 
