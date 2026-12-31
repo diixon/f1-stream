@@ -184,7 +184,7 @@ Nine ADRs in `docs/adr/`, each with the alternatives that lost:
 ## Tests
 
 ```bash
-python3 -m pytest -q      # 39 unit tests in under two seconds, 2 integration tests skipped
+python3 -m pytest -q      # 41 tests: 35 pass, 4 need pgserver, 2 need a Kafka broker
 KAFKA_BOOTSTRAP=localhost:9092 F1STREAM_PG_DSN=... python3 -m pytest -m integration -q
 ```
 
